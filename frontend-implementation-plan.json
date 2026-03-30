@@ -1,0 +1,487 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "ConnectX frontend-only UI (routing, layouts, reusable components, and feature pages)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Apply ConnectX modern responsive theme (primary/secondary colors, light gradient background, glass/soft shadows, rounded corners, subtle animations, skeletons, toasts, accessible focus).",
+      "acceptanceCriteria": [
+        "All pages are responsive across mobile/tablet/desktop and maintain consistent spacing/typography.",
+        "Primary/secondary colors are consistently applied to CTAs, active nav states, and highlights.",
+        "Card surfaces use glassmorphism/soft shadows without reducing readability.",
+        "Hover/focus states are present for interactive controls and meet basic accessibility (visible focus ring)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create the app stylesheet imported by frontend/src/main.tsx, defining ConnectX theme tokens (Primary #6366F1, Secondary #0EA5E9), background (light gradient/very light gray), base typography/spacing, accessible focus ring styles, and reusable utility classes for glassmorphism/soft shadow cards and subtle transitions."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions to support ConnectX design (rounded xl/2xl defaults, shadows, animation utilities) and ensure theme tokens map cleanly to the CSS variables set in frontend/src/index.css."
+        },
+        {
+          "path": "frontend/src/components/feedback/ToastProvider.tsx",
+          "operation": "create",
+          "description": "Implement a lightweight toast notification system used across UI-only actions (form submits, join/connect actions, report/reveal identity, create circle). If using shadcn-ui toast/sonner primitives, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/skeletons/Skeleton.tsx",
+          "operation": "create",
+          "description": "Create reusable skeleton loading components/styles for cards, list rows, and widget placeholders to satisfy loading skeleton requirements. If using shadcn-ui Skeleton, verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create the requested src/ folder structure and implement a reusable component-based architecture.",
+      "acceptanceCriteria": [
+        "src/components, src/pages, src/layouts, src/utils, src/assets directories exist and are used consistently.",
+        "Shared components are reused across multiple pages (no page-specific duplication for common UI patterns)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/index.ts",
+          "operation": "create",
+          "description": "Create a components barrel export to enforce reuse of shared UI building blocks across pages."
+        },
+        {
+          "path": "frontend/src/layouts/index.ts",
+          "operation": "create",
+          "description": "Create a layouts barrel export (PublicLayout, DashboardLayout) to standardize page shells."
+        },
+        {
+          "path": "frontend/src/pages/index.ts",
+          "operation": "create",
+          "description": "Create a pages barrel export to keep routing declarations clean and consistent."
+        },
+        {
+          "path": "frontend/src/utils/index.ts",
+          "operation": "create",
+          "description": "Create a utils barrel export to consolidate dummy data, filtering helpers, and small UI utilities."
+        },
+        {
+          "path": "frontend/src/utils/dummyData.ts",
+          "operation": "create",
+          "description": "Centralize dummy JSON data for connections, circles, ideas, users, clubs, and AI suggestions; keep shared representations (skills/tags) consistent for reuse by cards and filter logic."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement client-side routing and navigation for all required pages and ensure sidebar/CTA navigation works.",
+      "acceptanceCriteria": [
+        "Each page is reachable via a distinct route and renders without runtime errors.",
+        "Dashboard sidebar items navigate to the correct pages and indicate the active route.",
+        "Landing page CTAs navigate to appropriate next steps (e.g., Get Started -> Signup/Login; Explore Platform -> Dashboard or a feature overview route)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root App component (imported by frontend/src/main.tsx) and wire up client-side routing for Landing, Login, Signup, Dashboard home, Anonymous Chat, Startup Ideas Hub, Talent Search, Project Circles list, Inside Circle view, Club Collaboration, AI Suggestions, and Profile. If using shadcn-ui layout primitives, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/routes/appRoutes.tsx",
+          "operation": "create",
+          "description": "Define a centralized route configuration (paths + elements) for all required pages, including a nested route for the inside-circle view."
+        },
+        {
+          "path": "frontend/src/components/navigation/Sidebar.tsx",
+          "operation": "create",
+          "description": "Implement the dashboard sidebar navigation with active-route indication and mobile-friendly behavior (collapsible/drawer). If using shadcn-ui Navigation Menu/Sheet components, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/navigation/Navbar.tsx",
+          "operation": "create",
+          "description": "Implement a top navbar used on public pages (Landing/Login/Signup) with CTAs/links to Login/Signup and smooth hover/focus states. If using shadcn-ui components, verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build the Landing page with required hero text, CTA buttons, features, how-it-works, testimonials placeholder, and footer.",
+      "acceptanceCriteria": [
+        "Landing hero shows the exact provided hero text.",
+        "Two CTAs with exact labels are present and styled as primary/secondary actions.",
+        "Features and How-it-works sections display at least 3 items each using consistent card/step styling.",
+        "Testimonials section is clearly marked as placeholder content.",
+        "Footer includes basic site links/copyright placeholder and matches the overall theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Create the Landing Page with sections: Hero (exact headline: \"Connect. Build. Collaborate. Anonymously.\" and buttons labeled exactly \"Get Started\" and \"Explore Platform\"), Features (>=3 cards), How it works (>=3 steps), Testimonials placeholder, and themed footer. Use reusable card/button components and subtle animations. If using shadcn-ui Card/Button, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "create",
+          "description": "Add a reusable footer component matching the ConnectX theme for use on public pages. If using shadcn-ui components, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/layouts/PublicLayout.tsx",
+          "operation": "create",
+          "description": "Create a public layout shell to wrap Landing/Login/Signup with consistent background, navbar, and footer placement."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create UI-only Login and Signup pages with client-side validation, polished form UI, loading states, and toasts.",
+      "acceptanceCriteria": [
+        "Login page renders Email + Password inputs and a submit button with loading state UI.",
+        "Signup page renders Email, Password, College Name, Branch, and a multi-select Skills control.",
+        "Validation errors are shown inline for empty required fields (UI-only).",
+        "Submitting shows a toast notification and/or simulated loading (no backend calls)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "create",
+          "description": "Implement UI-only Login form (Email, Password) with inline validation, simulated submit loading state, and toast feedback. If using shadcn-ui Form/Input/Button, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/SignupPage.tsx",
+          "operation": "create",
+          "description": "Implement UI-only Signup form with fields: Email, Password, College Name, Branch, Skills (multi-select), including inline validation, simulated submit loading, and toast feedback. If using shadcn-ui Select/Popover/Command for multiselect, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/forms/FormField.tsx",
+          "operation": "create",
+          "description": "Create a reusable form field wrapper (label, helper/error text, consistent spacing) reused by Login and Signup. If using shadcn-ui form primitives, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/forms/SkillsMultiSelect.tsx",
+          "operation": "create",
+          "description": "Create a reusable Skills multi-select control for Signup (and reuse in filters where appropriate), driven by dummy skill options. If using shadcn-ui Popover/Command/Badge, verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create Dashboard layout with sidebar navigation and a dashboard home showing 4 dummy-data widgets with skeleton loading.",
+      "acceptanceCriteria": [
+        "Dashboard shell includes persistent sidebar and a content area with a clean dashboard layout.",
+        "Dashboard home shows 4 distinct sections with lists/cards populated from dummy data.",
+        "Each widget supports a loading skeleton state (simulated)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/layouts/DashboardLayout.tsx",
+          "operation": "create",
+          "description": "Create the dashboard shell with persistent sidebar navigation (Anonymous Chat, Startup Ideas Hub, Talent Search, Project Circles, Club Collaboration, AI Suggestions, Profile) and a main content area; include responsive behavior for mobile. If using shadcn-ui layout components (Sheet/Separator), verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardHomePage.tsx",
+          "operation": "create",
+          "description": "Implement dashboard home widgets for Suggested Connections, Active Circles, Trending Startup Ideas, and AI Recommendations using centralized dummy data, each with simulated skeleton loading states."
+        },
+        {
+          "path": "frontend/src/components/cards/WidgetCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable widget card container used by dashboard sections (title, actions slot, content, skeleton state). If using shadcn-ui Card, verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build Anonymous Chat page UI with random match simulation, chat window, reveal identity, and report user actions (UI-only).",
+      "acceptanceCriteria": [
+        "Random match button toggles a simulated matched state and populates the chat window with dummy conversation.",
+        "Chat window supports message list + input composer UI and shows basic states (e.g., empty, loading skeleton).",
+        "Reveal identity and Report user buttons trigger toast notifications and/or modal confirmation (UI-only)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AnonymousChatPage.tsx",
+          "operation": "create",
+          "description": "Create Anonymous Chat page with simulated match/unmatch state, dummy messages, typing/loading placeholders, and action buttons (Random match, Reveal identity, Report user) with toasts and/or modal confirmation."
+        },
+        {
+          "path": "frontend/src/components/chat/ChatWindow.tsx",
+          "operation": "create",
+          "description": "Implement reusable Chat Window component (message list, timestamps/author style for anonymous, composer input, empty/loading skeleton states) reused in Anonymous Chat and inside-circle chat. If using shadcn-ui Input/Button/ScrollArea, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/overlays/ModalPopup.tsx",
+          "operation": "create",
+          "description": "Create a reusable modal popup component used for Report user confirmation (and reused elsewhere like Create Circle/Edit Profile). If using shadcn-ui Dialog, verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Build Startup Ideas Hub page with post idea form and responsive idea cards grid with join action (dummy data + toasts).",
+      "acceptanceCriteria": [
+        "Post Idea form includes inputs sufficient to produce the displayed fields (title, domain, skills needed) and a submit button.",
+        "Idea grid renders multiple cards from dummy data and is responsive (1 col mobile, multi-col desktop).",
+        "Join button triggers a UI-only interaction (toast and/or disabled/loading state)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/StartupIdeasHubPage.tsx",
+          "operation": "create",
+          "description": "Implement Startup Ideas Hub page: Post Idea form (title/domain/skills needed) with simulated submit + toast, and responsive grid of Idea Cards driven by dummy data with Join interactions."
+        },
+        {
+          "path": "frontend/src/components/cards/IdeaCard.tsx",
+          "operation": "create",
+          "description": "Create reusable Idea Card showing Idea Title, Domain, Skills Needed, and Join button; used in Startup Ideas Hub and optionally on dashboard trending ideas. If using shadcn-ui Card/Badge/Button, verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build Talent Search page with client-side filters (skills, tech stack, branch, club) and filtered dummy results as user cards with connect action.",
+      "acceptanceCriteria": [
+        "Filter panel contains controls for the four filter categories and is usable on mobile (collapsible or stacked layout).",
+        "Results list/grid updates when filters change (client-side over dummy data).",
+        "User cards show name, skills chips/tags, branch, and a Connect button with toast feedback."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/TalentSearchPage.tsx",
+          "operation": "create",
+          "description": "Create Talent Search page with a responsive filter panel (Skills, Tech Stack, Branch, Club) that updates displayed dummy user results client-side and supports mobile layout."
+        },
+        {
+          "path": "frontend/src/components/search/FilterPanel.tsx",
+          "operation": "create",
+          "description": "Implement reusable Filter Panel component with controls for the four categories; designed to be collapsible/stacked on mobile. If using shadcn-ui Accordion/Collapsible/Select, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/cards/UserCard.tsx",
+          "operation": "create",
+          "description": "Create reusable User Card component showing Name, Skills, Branch, and Connect button with toast feedback; reused in Talent Search and dashboard suggested connections. If using shadcn-ui Card/Badge/Button, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/filtering.ts",
+          "operation": "create",
+          "description": "Add client-side filtering helpers that apply selected filters to the dummy user dataset (skills/tech stack/branch/club), reusable and testable."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Build Project Circles page with create circle modal, circle cards, and an inside-circle view with Chat, Members, Files (UI-only), Tasks (UI-only).",
+      "acceptanceCriteria": [
+        "Project Circles page shows a Create Circle button and renders circle cards from dummy data.",
+        "Selecting a circle navigates to an inside-circle view with tabbed or sectioned UI for Chat, Members, Files, Tasks.",
+        "Files and Tasks sections are clearly UI-only placeholders with realistic empty/filled dummy states.",
+        "Create Circle triggers a modal popup (UI-only) and toast feedback on create."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProjectCirclesPage.tsx",
+          "operation": "create",
+          "description": "Implement Project Circles list page with Create Circle button (opens modal), and a list/grid of Circle Cards from dummy data; selecting a circle navigates to the inside-circle route."
+        },
+        {
+          "path": "frontend/src/pages/CircleDetailPage.tsx",
+          "operation": "create",
+          "description": "Implement Inside Circle view with sectioned/tabbed UI for Chat, Members, Files (UI-only placeholder), Tasks (UI-only placeholder), backed by dummy circle data and realistic empty/filled states. If using shadcn-ui Tabs, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/cards/CircleCard.tsx",
+          "operation": "create",
+          "description": "Create reusable Circle Card for the circles list/grid and dashboard active circles widget. If using shadcn-ui Card/Button, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/circles/CreateCircleModal.tsx",
+          "operation": "create",
+          "description": "Create a reusable Create Circle modal UI (name/description/skills tags as needed) that simulates circle creation, updates local dummy state for session, and triggers toast feedback. If using shadcn-ui Dialog/Form components, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/circles/CircleMembersList.tsx",
+          "operation": "create",
+          "description": "Implement a reusable members list component for inside-circle view (avatars/initials, role labels, skills chips if desired) backed by dummy data. If using shadcn-ui Avatar/Badge, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/circles/CircleFilesSection.tsx",
+          "operation": "create",
+          "description": "Implement UI-only Files section component with placeholder content and empty/filled dummy states; clearly label it as UI-only."
+        },
+        {
+          "path": "frontend/src/components/circles/CircleTasksSection.tsx",
+          "operation": "create",
+          "description": "Implement UI-only Tasks section component with placeholder content and empty/filled dummy states; clearly label it as UI-only."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Build Club Collaboration page with club cards, join club action, and club projects list (dummy data + toasts).",
+      "acceptanceCriteria": [
+        "Club cards render from dummy data with consistent card styling.",
+        "Join Club action triggers UI-only behavior (toast and optional modal confirm).",
+        "Club projects list renders for a selected club or as a combined list with clear labeling."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ClubCollaborationPage.tsx",
+          "operation": "create",
+          "description": "Implement Club Collaboration page showing Club Cards, Join Club UI-only action (toast + optional modal confirm), and a Club Projects list (selected club or combined list) using dummy data."
+        },
+        {
+          "path": "frontend/src/components/cards/ClubCard.tsx",
+          "operation": "create",
+          "description": "Create reusable Club Card component used on Club Collaboration page with consistent glass/soft-shadow styling. If using shadcn-ui Card/Button, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/lists/ClubProjectsList.tsx",
+          "operation": "create",
+          "description": "Create a projects list component for clubs, supporting selected-club display and clear labeling. If using shadcn-ui Table/List primitives, verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Build AI Suggestions page with three sections (teammates, skills to learn, startup domains) using dummy data and skeleton loading.",
+      "acceptanceCriteria": [
+        "Page displays three clearly separated sections populated from dummy JSON data.",
+        "Each section uses consistent card/list components and supports skeleton loading state."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AISuggestionsPage.tsx",
+          "operation": "create",
+          "description": "Implement AI Suggestions page with three sections (Suggested Teammates, Suggested Skills to Learn, Suggested Startup Domains), using dummy data, consistent card layouts, and simulated skeleton loading."
+        },
+        {
+          "path": "frontend/src/components/cards/SuggestionCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable suggestion card/list item component to keep styling consistent across the three AI Suggestions sections. If using shadcn-ui Card/Badge, verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Build Profile page UI with editable (UI-only) profile state for the session.",
+      "acceptanceCriteria": [
+        "Profile page renders the required sections with readable, well-spaced layout.",
+        "Edit Profile opens an edit UI (modal or dedicated section) and shows toast on save.",
+        "Saving updates the displayed profile data in the UI without backend calls."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProfilePage.tsx",
+          "operation": "create",
+          "description": "Implement Profile page sections (User Info, Skills, Interests, Clubs) with an Edit Profile button that opens a UI-only edit flow and updates local session state; show toast on save."
+        },
+        {
+          "path": "frontend/src/components/profile/EditProfileModal.tsx",
+          "operation": "create",
+          "description": "Create Edit Profile modal/form component that edits local profile state (skills/interests/clubs fields as needed) with validation and toast feedback. If using shadcn-ui Dialog/Form components, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/profileState.ts",
+          "operation": "create",
+          "description": "Add a small local state helper (e.g., context/store-free module) for holding and updating session profile data without backend calls, sourced initially from dummy data."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Implement the required reusable components (Navbar, Sidebar, cards, chat, filters, buttons, modal), plus skeletons and toast system, and ensure they are used across pages.",
+      "acceptanceCriteria": [
+        "Each listed component exists as a reusable component and is used by at least one page.",
+        "Buttons component supports variants (primary/secondary/ghost) consistent with theme colors.",
+        "Modal popup is used for at least one flow (e.g., Create Circle, Report user, Edit Profile).",
+        "Skeleton loaders are displayed for at least dashboard widgets and one list/grid page.",
+        "Toast notifications appear for key UI-only actions (login/signup submit, join/connect actions, create circle, report user)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/buttons/Buttons.tsx",
+          "operation": "create",
+          "description": "Create a reusable Buttons component (primary/secondary/ghost variants, sizes, disabled/loading states) aligned to the ConnectX theme. If using shadcn-ui Button, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/overlays/ModalPopup.tsx",
+          "operation": "modify",
+          "description": "Extend the reusable modal to support flexible title/body/actions slots and accessibility defaults (focus management, escape/overlay close behavior) and ensure it can be reused by Create Circle, Report user, and Edit Profile flows. If using shadcn-ui Dialog, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/feedback/ToastProvider.tsx",
+          "operation": "modify",
+          "description": "Wire toast provider API (e.g., useToast()) and ensure key actions across pages trigger toasts (login/signup submit, join/connect, create circle, report user, reveal identity). If using shadcn-ui toast primitives, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "modify",
+          "description": "Refactor to use shared Buttons, FormField, Toast system, and skeleton/loading UI patterns to ensure reuse and consistent design. If using shadcn-ui components, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/SignupPage.tsx",
+          "operation": "modify",
+          "description": "Refactor to use shared SkillsMultiSelect, FormField, Buttons, Toast system, and consistent validation/error styling. If using shadcn-ui components, verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardHomePage.tsx",
+          "operation": "modify",
+          "description": "Ensure dashboard widgets use WidgetCard + Skeleton components and show simulated loading before rendering dummy data."
+        },
+        {
+          "path": "frontend/src/pages/StartupIdeasHubPage.tsx",
+          "operation": "modify",
+          "description": "Ensure idea grid uses IdeaCard and join/post actions use Toast and Buttons with loading states."
+        },
+        {
+          "path": "frontend/src/pages/TalentSearchPage.tsx",
+          "operation": "modify",
+          "description": "Ensure results use UserCard and actions use Toast + Buttons; ensure FilterPanel is reused rather than page-specific controls."
+        },
+        {
+          "path": "frontend/src/pages/ProjectCirclesPage.tsx",
+          "operation": "modify",
+          "description": "Ensure circles list uses CircleCard and Create Circle uses ModalPopup with toast feedback; ensure no duplicated modal logic."
+        },
+        {
+          "path": "frontend/src/pages/AnonymousChatPage.tsx",
+          "operation": "modify",
+          "description": "Ensure Chat UI is implemented via ChatWindow component and actions use ModalPopup + Toast for UI-only flows."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Drive all UI from centralized dummy JSON data modules with no backend integration.",
+      "acceptanceCriteria": [
+        "No backend actor calls are required for the UI to function.",
+        "All pages render meaningful placeholder content sourced from centralized dummy data modules.",
+        "Dummy data structures are consistent and reusable across components (e.g., shared skill/tag representation)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/dummyData.ts",
+          "operation": "modify",
+          "description": "Expand and normalize dummy datasets (connections, circles, ideas, users, clubs, AI suggestions, profile) to ensure all pages and reusable components render meaningful placeholder content with consistent skill/tag shapes."
+        },
+        {
+          "path": "frontend/src/pages/DashboardHomePage.tsx",
+          "operation": "modify",
+          "description": "Update dashboard widgets to source all displayed content from utils/dummyData.ts and avoid any backend actor usage."
+        },
+        {
+          "path": "frontend/src/pages/AnonymousChatPage.tsx",
+          "operation": "modify",
+          "description": "Ensure chat messages and match state are simulated purely client-side with dummy message data; no backend calls."
+        },
+        {
+          "path": "frontend/src/pages/ClubCollaborationPage.tsx",
+          "operation": "modify",
+          "description": "Ensure clubs and projects content is fully dummy-data driven and UI-only interactions do not call backend capabilities."
+        },
+        {
+          "path": "frontend/src/pages/AISuggestionsPage.tsx",
+          "operation": "modify",
+          "description": "Ensure all suggestions are sourced from utils/dummyData.ts and displayed with consistent card/list components and skeleton states."
+        }
+      ]
+    }
+  ]
+}

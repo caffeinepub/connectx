@@ -1,0 +1,4 @@
+{
+  "frontend/src/components/cards/CircleCard.tsx": "Reusable project circle card displaying circle name, member count, description, skills, and view button that navigates to circle detail page using typed navigation with useNavigate hook.",
+  "frontend/src/index.css": "Global stylesheet with OKLCH color system customized for ConnectX theme (Indigo primary #6366F1, Sky Blue secondary #0EA5E9), including utility classes for glassmorphism cards with proper opacity syntax, gradient backgrounds, and smooth transitions that work with Tailwind's @apply directive."
+}

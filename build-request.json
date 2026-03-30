@@ -1,0 +1,317 @@
+{
+  "kind": "build_request",
+  "title": "ConnectX frontend-only UI: landing, auth, dashboard, and feature pages with reusable components",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a modern, mobile-responsive ConnectX frontend UI using the provided color theme (Primary #6366F1, Secondary #0EA5E9, light gradient/very light gray background) and a clean startup/AI-product dashboard style with glassmorphism or soft shadows, rounded corners (xl/2xl), subtle animations, and smooth hover effects.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a modern responsive frontend website called \"ConnectX\".",
+          "Color Theme: Primary: #6366F1 (Indigo) Secondary: #0EA5E9 (Sky Blue) Background: Light gradient or very light gray",
+          "Use modern UI design (glassmorphism or soft shadows)",
+          "Mobile responsive",
+          "Clean dashboard style UI",
+          "Extra UI Requirements: - Smooth hover effects - Loading skeletons - Toast notifications - Modern card layouts - Rounded corners (xl or 2xl) - Subtle animations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages are responsive across mobile/tablet/desktop and maintain consistent spacing/typography.",
+        "Primary/secondary colors are consistently applied to CTAs, active nav states, and highlights.",
+        "Card surfaces use glassmorphism/soft shadows without reducing readability.",
+        "Hover/focus states are present for interactive controls and meet basic accessibility (visible focus ring)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create the requested frontend folder structure under src/ (components/, pages/, layouts/, utils/, assets/) and implement a component-based architecture with reusable UI building blocks.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Folder Structure: src/ components/ pages/ layouts/ utils/ assets/",
+          "Use component based structure",
+          "Make reusable components"
+        ]
+      },
+      "acceptanceCriteria": [
+        "src/components, src/pages, src/layouts, src/utils, src/assets directories exist and are used consistently.",
+        "Shared components are reused across multiple pages (no page-specific duplication for common UI patterns)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement client-side routing and navigation for all required pages: Landing, Login, Signup, Dashboard (home), Anonymous Chat, Startup Ideas Hub, Talent Search, Project Circles (list + inside-circle view), Club Collaboration, AI Suggestions, Profile.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Pages Required: 1️⃣ Landing Page ... 2️⃣ Authentication Pages ... 3️⃣ User Dashboard ... 4️⃣ Anonymous Chat Page ... 5️⃣ Startup Ideas Hub ... 6️⃣ Talent Search Page ... 7️⃣ Project Circles Page ... 8️⃣ Club Collaboration Page ... 9️⃣ AI Suggestions Page ... 🔟 Profile Page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each page is reachable via a distinct route and renders without runtime errors.",
+        "Dashboard sidebar items navigate to the correct pages and indicate the active route.",
+        "Landing page CTAs navigate to appropriate next steps (e.g., Get Started -> Signup/Login; Explore Platform -> Dashboard or a feature overview route)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build the Landing Page with the required sections: Hero (headline and two CTA buttons), Features, How it works, Testimonials placeholder, and Footer. Hero text must be exactly: \"Connect. Build. Collaborate. Anonymously.\" and buttons labeled \"Get Started\" and \"Explore Platform\".",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Landing Page Sections: - Hero section (Tagline + CTA buttons) - Features section - How it works section - Testimonials placeholder - Footer",
+          "Hero Text: \"Connect. Build. Collaborate. Anonymously.\"",
+          "Buttons: - Get Started - Explore Platform"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Landing hero shows the exact provided hero text.",
+        "Two CTAs with exact labels are present and styled as primary/secondary actions.",
+        "Features and How-it-works sections display at least 3 items each using consistent card/step styling.",
+        "Testimonials section is clearly marked as placeholder content.",
+        "Footer includes basic site links/copyright placeholder and matches the overall theme."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create Authentication pages: Login and Signup. Signup form must include fields: Email, Password, College Name, Branch, Skills (multi-select). Login must include Email and Password. Forms are UI-only and use client-side validation and polished form UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Authentication Pages - Login Page - Signup Page",
+          "Fields: Email Password College Name Branch Skills (multi select)",
+          "Important: - Only frontend UI (no backend) - Use dummy JSON data for now"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Login page renders Email + Password inputs and a submit button with loading state UI.",
+        "Signup page renders Email, Password, College Name, Branch, and a multi-select Skills control.",
+        "Validation errors are shown inline for empty required fields (UI-only).",
+        "Submitting shows a toast notification and/or simulated loading (no backend calls)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement a Dashboard layout with a sidebar navigation containing: Anonymous Chat, Startup Ideas Hub, Talent Search, Project Circles, Club Collaboration, AI Suggestions, Profile. Create a main Dashboard home view showing widgets/sections for: Suggested Connections, Active Circles, Trending Startup Ideas, AI Recommendations using dummy JSON data.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "User Dashboard Sidebar Navigation: - Anonymous Chat - Startup Ideas Hub - Talent Search - Project Circles - Club Collaboration - AI Suggestions - Profile",
+          "Main Dashboard: Show: - Suggested Connections - Active Circles - Trending Startup Ideas - AI Recommendations",
+          "Use dummy JSON data for now"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shell includes persistent sidebar and a content area with a clean dashboard layout.",
+        "Dashboard home shows 4 distinct sections with lists/cards populated from dummy data.",
+        "Each widget supports a loading skeleton state (simulated)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build the Anonymous Chat page UI including: Random match button, Chat window UI, Reveal identity button (UI only), and Report user button. Use dummy messages and states (matched/unmatched, typing/loading) without any real-time backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Anonymous Chat Page Features: - Random match button - Chat window UI - Reveal identity button (UI only) - Report user button",
+          "Important: - Only frontend UI (no backend)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Random match button toggles a simulated matched state and populates the chat window with dummy conversation.",
+        "Chat window supports message list + input composer UI and shows basic states (e.g., empty, loading skeleton).",
+        "Reveal identity and Report user buttons trigger toast notifications and/or modal confirmation (UI-only)."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Build the Startup Ideas Hub page UI with a Post Idea form and an Idea Cards grid. Each idea card must show: Idea Title, Domain, Skills Needed, and a Join button. Use dummy JSON data and show toast feedback on submit/join.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Startup Ideas Hub Features: - Post Idea Form - Idea Cards Grid",
+          "Each Card Shows: - Idea Title - Domain - Skills Needed - Join Button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Post Idea form includes inputs sufficient to produce the displayed fields (title, domain, skills needed) and a submit button.",
+        "Idea grid renders multiple cards from dummy data and is responsive (1 col mobile, multi-col desktop).",
+        "Join button triggers a UI-only interaction (toast and/or disabled/loading state)."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Build the Talent Search page UI with filters for Skills, Tech Stack, Branch, Club and results as user cards showing Name, Skills, Branch, and a Connect button. Filters should update displayed dummy results client-side.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Talent Search Page Filters: - Skills - Tech Stack - Branch - Club",
+          "Results: User cards with: Name Skills Branch Connect Button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Filter panel contains controls for the four filter categories and is usable on mobile (collapsible or stacked layout).",
+        "Results list/grid updates when filters change (client-side over dummy data).",
+        "User cards show name, skills chips/tags, branch, and a Connect button with toast feedback."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Build the Project Circles page UI including: Create Circle button, Circle Cards list/grid, and an Inside Circle view that includes: Chat Section, Members List, Files Section (UI only), Tasks Section (UI only). Use dummy circle data and navigable inside-circle UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Project Circles Page Features: - Create Circle Button - Circle Cards",
+          "Inside Circle UI: - Chat Section - Members List - Files Section (UI only) - Tasks Section (UI only)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Project Circles page shows a Create Circle button and renders circle cards from dummy data.",
+        "Selecting a circle navigates to an inside-circle view with tabbed or sectioned UI for Chat, Members, Files, Tasks.",
+        "Files and Tasks sections are clearly UI-only placeholders with realistic empty/filled dummy states.",
+        "Create Circle triggers a modal popup (UI-only) and toast feedback on create."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Build the Club Collaboration page UI showing Club Cards, a Join Club button, and a Club Projects list. Use dummy club/project data and provide UI-only interactions with toasts.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Club Collaboration Page Show: - Club Cards - Join Club Button - Club Projects List"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Club cards render from dummy data with consistent card styling.",
+        "Join Club action triggers UI-only behavior (toast and optional modal confirm).",
+        "Club projects list renders for a selected club or as a combined list with clear labeling."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Build the AI Suggestions page UI showing: Suggested Teammates, Suggested Skills to Learn, Suggested Startup Domains, using dummy data and modern card layouts.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "AI Suggestions Page Show: - Suggested Teammates - Suggested Skills to Learn - Suggested Startup Domains"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Page displays three clearly separated sections populated from dummy JSON data.",
+        "Each section uses consistent card/list components and supports skeleton loading state."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Build the Profile page UI showing: User Info, Skills, Interests, Clubs, and an Edit Profile button. Editing is UI-only (modal or form view) and updates local dummy state for the session.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Profile Page Show: - User Info - Skills - Interests - Clubs - Edit Profile Button",
+          "Important: - Only frontend UI (no backend)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Profile page renders the required sections with readable, well-spaced layout.",
+        "Edit Profile opens an edit UI (modal or dedicated section) and shows toast on save.",
+        "Saving updates the displayed profile data in the UI without backend calls."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Create the reusable components listed by the user and use them across pages: Navbar, Sidebar, User Card, Idea Card, Circle Card, Chat Window, Filter Panel, Buttons, Modal Popup. Include loading skeleton components and a toast notification system used by form submissions and primary actions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Components to Build: Navbar Sidebar User Card Idea Card Circle Card Chat Window Filter Panel Buttons Modal Popup",
+          "Extra UI Requirements: - Loading skeletons - Toast notifications"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each listed component exists as a reusable component and is used by at least one page.",
+        "Buttons component supports variants (primary/secondary/ghost) consistent with theme colors.",
+        "Modal popup is used for at least one flow (e.g., Create Circle, Report user, Edit Profile).",
+        "Skeleton loaders are displayed for at least dashboard widgets and one list/grid page.",
+        "Toast notifications appear for key UI-only actions (login/signup submit, join/connect actions, create circle, report user)."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Use dummy JSON data (in-code constants or utility modules) to drive all lists/cards/forms across the app (connections, circles, ideas, users, clubs, AI suggestions) without any backend integration.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Only frontend UI (no backend)",
+          "Use dummy JSON data for now"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No backend actor calls are required for the UI to function.",
+        "All pages render meaningful placeholder content sourced from centralized dummy data modules.",
+        "Dummy data structures are consistent and reusable across components (e.g., shared skill/tag representation)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend-only implementation: do not add or require any backend canister functionality.",
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or anything in frontend/src/components/ui; compose and use these as-is if present.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Implementing real anonymous chat, matchmaking, messaging persistence, or real-time communication.",
+    "Implementing authentication/authorization logic or storing user accounts on the backend.",
+    "Integrating external services (AI APIs, social APIs) or third-party authentication providers.",
+    "Implementing file uploads or task management beyond UI-only placeholders."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

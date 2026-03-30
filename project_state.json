@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build \"ConnectX\", a modern responsive React + Tailwind frontend-only campus collaboration and anonymous connection platform UI with landing, auth, dashboard, and multiple feature pages using dummy JSON data.",
+  "architectural_notes": [
+    "Frontend-only (no backend); use dummy JSON data for all views",
+    "Tech stack: React.js + Tailwind CSS",
+    "Design: modern startup/AI dashboard style; glassmorphism or soft shadows; rounded corners (xl/2xl); subtle animations; mobile responsive",
+    "Color theme: Primary #6366F1 (Indigo), Secondary #0EA5E9 (Sky Blue), background light gradient/very light gray",
+    "Project structure: src/components, src/pages, src/layouts, src/utils, src/assets"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-a-modern-mobile-responsive-connectx-frontend-ui-using-the-provided-color-theme-primary-6366f1-secondary-0ea5e9-light-gradient-very-light-gray-background-and-a-clean-startup-ai-product-dashboard-style-with-glassmorphism-or-soft-shadows-rounded-corners-xl-2xl-subtle-animations-and-smooth-hover-effects",
+      "title": "Implement a modern, mobile-responsive ConnectX frontend UI using the provided color theme (Primary #6366F1, Secondary #0EA5E9, light gradient/very light gray background) and a clean startup/AI-product dashboard style with glassmorphism or soft shadows, rounded corners (xl/2xl), subtle animations, and smooth hover effects.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-requested-frontend-folder-structure-under-src-components-pages-layouts-utils-assets-and-implement-a-component-based-architecture-with-reusable-ui-building-blocks",
+      "title": "Create the requested frontend folder structure under src/ (components/, pages/, layouts/, utils/, assets/) and implement a component-based architecture with reusable UI building blocks.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-client-side-routing-and-navigation-for-all-required-pages-landing-login-signup-dashboard-home-anonymous-chat-startup-ideas-hub-talent-search-project-circles-list-inside-circle-view-club-collaboration-ai-suggestions-profile",
+      "title": "Implement client-side routing and navigation for all required pages: Landing, Login, Signup, Dashboard (home), Anonymous Chat, Startup Ideas Hub, Talent Search, Project Circles (list + inside-circle view), Club Collaboration, AI Suggestions, Profile.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-landing-page-with-the-required-sections-hero-headline-and-two-cta-buttons-features-how-it-works-testimonials-placeholder-and-footer-hero-text-must-be-exactly-connect-build-collaborate-anonymously-and-buttons-labeled-get-started-and-explore-platform",
+      "title": "Build the Landing Page with the required sections: Hero (headline and two CTA buttons), Features, How it works, Testimonials placeholder, and Footer. Hero text must be exactly: \"Connect. Build. Collaborate. Anonymously.\" and buttons labeled \"Get Started\" and \"Explore Platform\".",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-authentication-pages-login-and-signup-signup-form-must-include-fields-email-password-college-name-branch-skills-multi-select-login-must-include-email-and-password-forms-are-ui-only-and-use-client-side-validation-and-polished-form-ui",
+      "title": "Create Authentication pages: Login and Signup. Signup form must include fields: Email, Password, College Name, Branch, Skills (multi-select). Login must include Email and Password. Forms are UI-only and use client-side validation and polished form UI.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-dashboard-layout-with-a-sidebar-navigation-containing-anonymous-chat-startup-ideas-hub-talent-search-project-circles-club-collaboration-ai-suggestions-profile-create-a-main-dashboard-home-view-showing-widgets-sections-for-suggested-connections-active-circles-trending-startup-ideas-ai-recommendations-using-dummy-json-data",
+      "title": "Implement a Dashboard layout with a sidebar navigation containing: Anonymous Chat, Startup Ideas Hub, Talent Search, Project Circles, Club Collaboration, AI Suggestions, Profile. Create a main Dashboard home view showing widgets/sections for: Suggested Connections, Active Circles, Trending Startup Ideas, AI Recommendations using dummy JSON data.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-anonymous-chat-page-ui-including-random-match-button-chat-window-ui-reveal-identity-button-ui-only-and-report-user-button-use-dummy-messages-and-states-matched-unmatched-typing-loading-without-any-real-time-backend",
+      "title": "Build the Anonymous Chat page UI including: Random match button, Chat window UI, Reveal identity button (UI only), and Report user button. Use dummy messages and states (matched/unmatched, typing/loading) without any real-time backend.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-startup-ideas-hub-page-ui-with-a-post-idea-form-and-an-idea-cards-grid-each-idea-card-must-show-idea-title-domain-skills-needed-and-a-join-button-use-dummy-json-data-and-show-toast-feedback-on-submit-join",
+      "title": "Build the Startup Ideas Hub page UI with a Post Idea form and an Idea Cards grid. Each idea card must show: Idea Title, Domain, Skills Needed, and a Join button. Use dummy JSON data and show toast feedback on submit/join.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-talent-search-page-ui-with-filters-for-skills-tech-stack-branch-club-and-results-as-user-cards-showing-name-skills-branch-and-a-connect-button-filters-should-update-displayed-dummy-results-client-side",
+      "title": "Build the Talent Search page UI with filters for Skills, Tech Stack, Branch, Club and results as user cards showing Name, Skills, Branch, and a Connect button. Filters should update displayed dummy results client-side.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-project-circles-page-ui-including-create-circle-button-circle-cards-list-grid-and-an-inside-circle-view-that-includes-chat-section-members-list-files-section-ui-only-tasks-section-ui-only-use-dummy-circle-data-and-navigable-inside-circle-ui",
+      "title": "Build the Project Circles page UI including: Create Circle button, Circle Cards list/grid, and an Inside Circle view that includes: Chat Section, Members List, Files Section (UI only), Tasks Section (UI only). Use dummy circle data and navigable inside-circle UI.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-club-collaboration-page-ui-showing-club-cards-a-join-club-button-and-a-club-projects-list-use-dummy-club-project-data-and-provide-ui-only-interactions-with-toasts",
+      "title": "Build the Club Collaboration page UI showing Club Cards, a Join Club button, and a Club Projects list. Use dummy club/project data and provide UI-only interactions with toasts.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-ai-suggestions-page-ui-showing-suggested-teammates-suggested-skills-to-learn-suggested-startup-domains-using-dummy-data-and-modern-card-layouts",
+      "title": "Build the AI Suggestions page UI showing: Suggested Teammates, Suggested Skills to Learn, Suggested Startup Domains, using dummy data and modern card layouts.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-profile-page-ui-showing-user-info-skills-interests-clubs-and-an-edit-profile-button-editing-is-ui-only-modal-or-form-view-and-updates-local-dummy-state-for-the-session",
+      "title": "Build the Profile page UI showing: User Info, Skills, Interests, Clubs, and an Edit Profile button. Editing is UI-only (modal or form view) and updates local dummy state for the session.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-reusable-components-listed-by-the-user-and-use-them-across-pages-navbar-sidebar-user-card-idea-card-circle-card-chat-window-filter-panel-buttons-modal-popup-include-loading-skeleton-components-and-a-toast-notification-system-used-by-form-submissions-and-primary-actions",
+      "title": "Create the reusable components listed by the user and use them across pages: Navbar, Sidebar, User Card, Idea Card, Circle Card, Chat Window, Filter Panel, Buttons, Modal Popup. Include loading skeleton components and a toast notification system used by form submissions and primary actions.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-dummy-json-data-in-code-constants-or-utility-modules-to-drive-all-lists-cards-forms-across-the-app-connections-circles-ideas-users-clubs-ai-suggestions-without-any-backend-integration",
+      "title": "Use dummy JSON data (in-code constants or utility modules) to drive all lists/cards/forms across the app (connections, circles, ideas, users, clubs, AI suggestions) without any backend integration.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Set up React + Tailwind project with modern UI theme (glassmorphism/soft shadows), responsive layout, and base folder structure",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Landing page with hero (tagline + CTA buttons), features, how-it-works, testimonials placeholder, and footer",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Authentication pages: Login and Signup with fields (email, password, college, branch, skills multi-select)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Dashboard layout with sidebar navigation and main dashboard widgets (suggested connections, active circles, trending ideas, AI recommendations)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Anonymous Chat page UI (random match, chat window, reveal identity UI-only, report user)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Startup Ideas Hub page UI (post idea form, idea cards grid with title/domain/skills/join)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Talent Search page UI (filters: skills/tech stack/branch/club; results user cards with connect button)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Project Circles page UI (create circle, circle cards, inside circle view with chat, members, files UI-only, tasks UI-only)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Club Collaboration page UI (club cards, join club button, club projects list)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "AI Suggestions page UI (suggested teammates, skills to learn, startup domains)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Profile page UI (user info, skills, interests, clubs, edit profile button)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Reusable component library (Navbar, Sidebar, User Card, Idea Card, Circle Card, Chat Window, Filter Panel, Buttons, Modal) plus UX polish (hover effects, skeleton loaders, toast notifications, subtle animations)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "ConnectX",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

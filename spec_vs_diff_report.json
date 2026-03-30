@@ -1,0 +1,77 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T06:31:45.601Z",
+  "summary": "The diff adds a TanStack Router-based frontend route tree, multiple reusable frontend components (cards, chat window, sidebar/navbar, modals, sections), and also introduces a new backend canister file. Many page/layout/util implementations are referenced but not visible in the provided diff excerpt, so only clearly evidenced gaps/extras are reported.",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "Introduced backend canister code despite the constraint for a frontend-only implementation with no backend canister functionality.",
+      "reason": "BuildRequest explicitly constrains the work to frontend-only and not to add/require backend canister functionality; adding a backend actor file is out of scope.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Footer includes external attribution link to caffeine.ai (tracking/UTM-style URL) which was not requested as part of the basic footer requirements.",
+      "reason": "REQ-4 asks for basic site links/copyright placeholder; an external attribution/marketing link is an additional unrequested element.",
+      "evidence": [
+        "frontend/src/components/layout/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/cards/CircleCard.tsx",
+    "frontend/src/components/cards/ClubCard.tsx",
+    "frontend/src/components/cards/IdeaCard.tsx",
+    "frontend/src/components/cards/SuggestionCard.tsx",
+    "frontend/src/components/cards/UserCard.tsx",
+    "frontend/src/components/cards/WidgetCard.tsx",
+    "frontend/src/components/chat/ChatWindow.tsx",
+    "frontend/src/components/circles/CircleFilesSection.tsx",
+    "frontend/src/components/circles/CircleMembersList.tsx",
+    "frontend/src/components/circles/CircleTasksSection.tsx",
+    "frontend/src/components/circles/CreateCircleModal.tsx",
+    "frontend/src/components/forms/SkillsMultiSelect.tsx",
+    "frontend/src/components/index.ts",
+    "frontend/src/components/layout/Footer.tsx",
+    "frontend/src/components/lists/ClubProjectsList.tsx",
+    "frontend/src/components/navigation/Navbar.tsx",
+    "frontend/src/components/navigation/Sidebar.tsx",
+    "frontend/src/components/profile/EditProfileModal.tsx",
+    "frontend/src/components/search/FilterPanel.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "frontend/src/layouts/DashboardLayout.tsx",
+    "frontend/src/layouts/PublicLayout.tsx",
+    "frontend/src/layouts/index.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AISuggestionsPage.tsx",
+    "frontend/src/pages/AnonymousChatPage.tsx",
+    "frontend/src/pages/CircleDetailPage.tsx",
+    "frontend/src/pages/ClubCollaborationPage.tsx",
+    "frontend/src/pages/DashboardHomePage.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/LoginPage.tsx",
+    "frontend/src/pages/ProfilePage.tsx",
+    "frontend/src/pages/ProjectCirclesPage.tsx",
+    "frontend/src/pages/SignupPage.tsx",
+    "frontend/src/pages/StartupIdeasHubPage.tsx",
+    "frontend/src/pages/TalentSearchPage.tsx",
+    "frontend/src/pages/index.ts",
+    "frontend/src/utils/dummyData.ts",
+    "frontend/src/utils/filtering.ts",
+    "frontend/src/utils/index.ts",
+    "frontend/src/utils/profileState.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
